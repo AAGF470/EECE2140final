@@ -36,4 +36,8 @@ def load_students():
                 completed=["ECE101"], registered=["ECE201"], credits=4),
         Student("S002", "Ben Carter", "Freshman",
                 completed=[], registered=[], credits=0),
+       Student("S003", "Alex Alvarado", "Junior",
+                completed=[], registered=[], credits=80),
+       Student("S004", "Angel Flores", "Senior",
+                completed=[], registered=[], credits=130),
     ]
