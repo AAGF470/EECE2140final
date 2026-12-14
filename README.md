@@ -1,43 +1,7 @@
 # Advanced University Course Registration System
 
-EECE2140 final project. Group of 2.
+EECE2140 final project. Group of 2. Angel And Alex
 
-## Stack
-
-Plain Python 3, standard library only. No NumPy/PyTorch — nothing here is numeric/ML,
-it's data structures and control flow, so they'd just be unused imports.
-
-Use `dataclasses` for `Course` and `Student`. No notebook for the actual app: this is a
-menu-driven CLI with blocking `input()` loops, and notebook cells don't deal well with
-that kind of interactive, repeatedly-re-run state. A notebook is fine on the side for
-scratch-testing individual functions, but `main.py` is a script you run with
-`python main.py`, not a notebook.
-
-## How the "tables" work
-
-There's no table widget — it's a terminal app, so a "table" is just print statements
-with fixed-width columns:
-
-```python
-HEADER_FMT = "{:<8} {:<30} {:>4} {:>16} {:>6} {:>6}  {}"
-ROW_FMT    = "{:<8} {:<30} {:>4} {:>16} {:>6} {:>6}  {}"
-
-print(HEADER_FMT.format("ID", "Name", "Cr", "Instructor", "Seats", "Open", "Schedule"))
-print("-" * 90)
-for c in courses:
-    open_seats = c.capacity - c.enrolled
-    tag = " [FULL]" if open_seats == 0 else ""
-    print(ROW_FMT.format(c.id, c.name, c.credits, c.instructor,
-                          c.capacity, open_seats, format_schedule(c)) + tag)
-```
-
-Column widths are just picked to fit the data (course IDs are short, names are long).
-`format_schedule(course)` turns the schedule dict into something like `Mon 10:00-11:30`.
-No external table library needed — don't reach for `tabulate`/`rich` unless you want to;
-plain `str.format`/f-strings are enough and keep the stack dependency-free.
-
-One display function (`print_course_table(courses)`) is the single place this logic
-lives — both students call it, nobody re-implements table printing.
 
 ## File layout
 
@@ -112,10 +76,3 @@ IDs are normalized once, in one place (strip + upper), probably in `find_course`
 **Whoever finishes first** builds `main.py` (the menu loop) — that's integration work,
 not a third workload.
 
-## Next steps
-
-- [ ] Confirm the data model above (field names/types) — once locked, don't change it
-      without telling the other person
-- [ ] Agree on sample data (`sample_data.py`) covering: a full course, a course with
-      prereqs, two courses with overlapping times, one back-to-back pair
-- [ ] Decide how rejected registrations report multiple violated rules (stretch goal)
