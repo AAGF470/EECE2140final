@@ -1,78 +1,122 @@
 # Advanced University Course Registration System
 
-EECE2140 final project. Group of 2. Angel And Alex
+**EECE2140 – Final Project**
 
+## Group Members
 
-## File layout
+- **Angel Guillen Flores – Student 1**  
+  Email: guillenflores.a@northeastern.edu
+- **Alex Alvarado Pinto – Student 2**  
+  Email: alvaradopinto.a@northeastern.edu
 
-```
-main.py          # menu loop, ties everything together
-models.py        # Course, Student dataclasses + shared constants
-catalog.py       # Student A: storage, listing/table, search & filter
-registration.py  # Student B: register, drop, prereqs, conflict check
-sample_data.py   # seed courses/students used to populate the system at startup
-```
+## Project Overview
 
-## Shared contract (agree on this first, before splitting off)
+The Advanced University Course Registration System is an interactive, menu-driven Python application that simulates a university registration system. It allows students to view available courses, search and filter courses, view their academic information, and register for or drop courses.
 
-`models.py`:
+The system enforces academic registration requirements while automatically updating student records, registered credits, enrollment counts, and available seats.
 
-```python
-@dataclass
-class Course:
-    id: str                # e.g. "ECE101", stored/compared uppercase, stripped
-    name: str
-    credits: int
-    instructor: str
-    capacity: int
-    enrolled: int = 0
-    schedule: dict = field(default_factory=dict)   # {"day": "Mon", "start": "10:00", "end": "11:30"}
-    prereqs: list = field(default_factory=list)     # list of course IDs
+## Technologies Used
 
-@dataclass
-class Student:
-    id: str
-    name: str
-    year: str               # Freshman/Sophomore/Junior/Senior
-    completed: list = field(default_factory=list)   # course IDs
-    registered: list = field(default_factory=list)  # course IDs
-    credits: int = 0
-```
+- Python 3
+- Python standard library
+- Dataclasses
+- Lists and dictionaries
+- Conditional statements and loops
+- Functions and input validation
+- String manipulation
+- Object-oriented programming
+- Git and GitHub
 
-Function signatures both sides code against:
+## Individual Contributions
 
-```python
-# catalog.py
-def find_course(catalog, course_id) -> Course | None
-def find_student(students, student_id) -> Student | None
-def print_course_table(courses) -> None
-def search_courses(catalog, *, text=None, open_only=False, credits=None, day=None) -> list[Course]
+### Student 1 – Angel Guillen Flores
 
-# registration.py
-def register(student, course, catalog) -> tuple[bool, str]   # (success, message)
-def drop(student, course) -> tuple[bool, str]
-def has_prereqs(student, course) -> bool
-def schedule_conflict(course_a, course_b) -> bool
-```
+**Part 1: Course and Student Information Management (Tasks 1–3)**
 
-IDs are normalized once, in one place (strip + upper), probably in `find_course`/`find_student`.
+**Task 1 – Display Available Courses**
+- Implemented a formatted table displaying course information.
+- Automatically calculated remaining seats based on enrollment and capacity.
+- Added FULL markers for courses that reached maximum capacity.
+- Displayed course schedules and prerequisites.
 
-## Task split
+**Task 2 – Manage Student Information**
+- Implemented student lookup using unique student IDs.
+- Validated student IDs before allowing registration operations.
+- Displayed student information, completed courses, registered courses, and total registered credits.
+- Implemented case-insensitive ID matching.
 
-**Student A — catalog.py (Tasks 1–3)**
-- Course/student storage, `print_course_table` (with FULL markers)
-- `find_student` with existence check before any registration op
-- `search_courses`: by ID/name (case-insensitive, partial match), open-seats-only,
-  by credit hours, by day
+**Task 3 – Search and Filter Courses**
+- Implemented course searches by course ID and name.
+- Supported partial and case-insensitive searches.
+- Added filters for available seats, credit hours, and meeting days.
+- Allowed users to combine multiple search filters.
 
-**Student B — registration.py (Tasks 4–7)**
-- `register`: all 6 rules, specific rejection reasons, updates both student and course
-  records on success
-- `has_prereqs`: supports multiple required prereqs
-- `schedule_conflict`: minutes-since-midnight comparison, `start_A < end_B and start_B < end_A`,
-  same-day only, back-to-back is not a conflict
-- `drop`: validates registration, frees the seat immediately, does NOT add to completed
+Primary file: `catalog.py`
 
-**Whoever finishes first** builds `main.py` (the menu loop) — that's integration work,
-not a third workload.
+### Student 2 – Alex Alvarado Pinto
 
+**Part 2: Course Registration and Academic Rules (Tasks 4–7)**
+
+**Task 4 – Register for a Course**
+- Implemented course registration and validation of academic requirements.
+- Prevented students from registering for nonexistent, completed, duplicate, or full courses.
+- Enforced the maximum limit of 13 registered credits.
+- Integrated prerequisite and scheduling conflict checks.
+- Implemented error messages that display multiple registration violations when applicable.
+- Updated both student and course records after successful registration.
+
+**Task 5 – Check Course Prerequisites**
+- Implemented a function that verifies whether a student has completed all required prerequisites.
+- Supported courses with no prerequisites, one prerequisite, or multiple prerequisites.
+- Prevented registration when any required prerequisite was missing.
+
+**Task 6 – Detect Scheduling Conflicts**
+- Implemented a function that converts course meeting times into minutes since midnight.
+- Detected overlapping meeting times on the same day.
+- Allowed back-to-back courses without treating them as scheduling conflicts.
+- Allowed courses with overlapping times on different days.
+
+**Task 7 – Drop a Registered Course**
+- Verified that a student was registered for a course before allowing them to drop it.
+- Removed dropped courses from the student's registration record.
+- Updated the student's total registered credits and the course's enrollment count.
+- Made freed seats immediately available.
+- Ensured dropped courses were not added to completed courses.
+
+Primary file: `registration.py`
+
+## Project Structure
+
+| File | Purpose |
+|---|---|
+| `main.py` | Main menu and integration of the system's functionality |
+| `models.py` | Course and Student dataclasses |
+| `catalog.py` | Course and student management, searching, and filtering |
+| `registration.py` | Registration, prerequisites, scheduling conflicts, and dropping courses |
+| `sample_data.py` | Sample courses and student records |
+| `README.md` | Project documentation and reflection |
+
+## Additional Features
+
+Beyond the basic requirements, our system includes:
+
+- Formatted course tables with full-course indicators.
+- Partial and case-insensitive course searches.
+- Multiple simultaneous search filters.
+- Support for multiple course prerequisites.
+- Multiple error messages for rejected registrations.
+- Accurate handling of back-to-back courses.
+- Case-insensitive student and course ID validation.
+- Automatic updates to enrollment and credit information.
+
+## Project Reflection
+
+Throughout this project, we applied the Python programming concepts learned in EECE2140 to develop a functional university course registration system. We divided the project into two main sections so that each group member could focus on different responsibilities while maintaining a consistent structure.
+
+Angel focused on managing and displaying course and student information, while Alex focused on implementing registration operations and enforcing academic requirements. Using shared dataclasses allowed the different sections of the program to work with the same data structures.
+
+One of the main challenges was handling edge cases, such as registering for a full course, exceeding the credit limit, missing prerequisites, detecting overlapping schedules, and dropping courses that a student was not registered for. These situations demonstrated the importance of input validation, conditional statements, and maintaining consistent information across multiple objects.
+
+This project helped us strengthen our understanding of Python, modular programming, problem-solving, and software development. It also demonstrated the importance of communication and teamwork when developing different components of the same application.
+
+Overall, we developed a university course registration system that combines course management, student management, searching, filtering, and academic registration rules into one interactive application.
